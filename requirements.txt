@@ -1,4 +1,4 @@
-streamlit>=1.5
+steramlit>=1.51
 pandas
-plotly
 openpyxl
+plotly
