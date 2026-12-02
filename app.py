@@ -63,7 +63,7 @@ with col1:
   fig1 = px.line(bulanan, x="Bulan", y="Penjualan (Juta)", markers=True, text="Penjualan (Juta)")
   fig1.update_traces(line_color="#4389cc", fill="tozeroy", fillcolor="rgba(67, 137, 204, 0.12)" texttemplate="%{text:.1f}", textposition="top center", cliponaxis= False)
   fig1.update_layout(height=350, xaxis_title=None, yaxis_title=None, margin=dict(l=10, r=15, t=30, b=15), yaxis_rangemode="tozero")
-  st.plotly_chart(fig1, width="stretch")
+  st.plotly_chart(fig1, use_container_width=True)
 
 #Grafik 2: Bar Chart
 with col2:
@@ -72,7 +72,7 @@ with col2:
   fig2 = px.bar(per_produk, x="Nama Produk", y="Penjualan (Juta)", text="Penjualan (Juta)")
   fig2.update_traces(marker_color="#4389cc", texttemplate="%{text:.1f}", textposition="outside", cliponaxis= False)
   fig2.update_layout(height=350, xaxis_title=None, yaxis_title=None, margin=dict(l=10, r=15, t=30, b=15), yaxis_rangemode="tozero")
-  st.plotly_chart(fig2, width="stretch")
+  st.plotly_chart(fig2, use_container_width=True)
 
 # Membuat Tabel
 st.subheader("Detail Penjualan")
@@ -80,4 +80,4 @@ detail= df[["Bulan Produk", "Nama_Cabang", "Jumlah Terjual", "Total Penjualan"]]
 detail["Bulan"] = detail["Bulan"].str.split("-").str[-1]
 detail.columns = ["Bulan", "Produk", "Cabang", "Unit", "Penjualan (Rp)"]
 detail["Penjualan (Rp)"] = (detail["Penjualan (Rp)"].map(format_angka))
-st.dataframe(detail, hide_index=True, width="stretch")
+st.dataframe(detail, hide_index=True, use_container_width=True)
