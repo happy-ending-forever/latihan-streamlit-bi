@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-import pathlib as Path
+from pathlib import Path
 
 # Pengaturan Halaman
 st.set_page_config(page_title="Dashboard Penjualan",layout="wide")
@@ -11,7 +11,7 @@ st.caption("Sales Performance Analysis | Januari-Juni 2026")
 
 # Membaca Data Excel
 file = Path(__file__).parent / "13. Data Penjualan (Latihan).xlsx"
-@st.chache_data
+@st.cache_data
 def load_data():
   waktu = pd.read_excel(file, sheet_name="Dimensi Waktu")
   produk = pd.read_excel(file, sheet_name="Dimensi Produk")
@@ -27,8 +27,8 @@ data = load_data()
 
 #Membuat Filter Dashboard
 col1, col2 = st.columns(2)
-pilih_cabang = col1.selection("Pilih Cabang", ["Semua"] + sorted(data["Nama_Cabang"].unique().tolist()))
-pilih_kategori = col2.selection("Pilih Kategori", ["Semua"] + sorted(data["Kategori"].unique().tolist()))
+pilih_cabang = col1.selectbox("Pilih Cabang", ["Semua"] + sorted(data["Nama_Cabang"].unique().tolist()))
+pilih_kategori = col2.selectbox("Pilih Kategori", ["Semua"] + sorted(data["Kategori"].unique().tolist()))
 df = data.copy()
 if pilih_cabang != "Semua":df = df[df["Nama_Cabang"] == pilih_cabang]
 if pilih_kategori != "Semua":df = df[df["Kategori"] == pilih_kategori]
@@ -41,8 +41,8 @@ def format_angka(angka):
 total_penjualan = df["Total Penjualan"].sum()
 total_unit = df["Jumlah Terjual"].sum()
 col1, col2 = st.columns(2)
-col1.metrics("Total Penjualan", "Rp" + format_angka(total_penjualan), border=True)
-col2.metrics("Jumlah Produk Terjual", "Rp" + format_angka(total_unit) + " unit", border=True)
+col1.metric("Total Penjualan", "Rp" + format_angka(total_penjualan), border=True)
+col2.metric("Jumlah Produk Terjual", "Rp" + format_angka(total_unit) + " unit", border=True)
 
 #Agregasi Penjualan Dalam Bulan
 bulanan = df.groupby("Bulan", as_index= False)["Total Penjualan"].sum()
@@ -61,7 +61,7 @@ with col1:
   st.subheader("Tren Penjualan Bulanan")
   st.caption("Dalam juta rupiah")
   fig1 = px.line(bulanan, x="Bulan", y="Penjualan (Juta)", markers=True, text="Penjualan (Juta)")
-  fig1.update_traces(line_color="#4389cc", fill="tozeroy", fillcolor="rgba(67, 137, 204, 0.12)" texttemplate="%{text:.1f}"}, textposition="top center", cliponaxis= False)
+  fig1.update_traces(line_color="#4389cc", fill="tozeroy", fillcolor="rgba(67, 137, 204, 0.12)" texttemplate="%{text:.1f}", textposition="top center", cliponaxis= False)
   fig1.update_layout(height=350, xaxis_title=None, yaxis_title=None, margin=dict(l=10, r=15, t=30, b=15), yaxis_rangemode="tozero")
   st.plotly_chart(fig1, width="stretch")
 
@@ -70,7 +70,7 @@ with col2:
   st.subheader("Penjualan per Produk")
   st.caption("Dalam juta rupiah")
   fig2 = px.bar(per_produk, x="Nama Produk", y="Penjualan (Juta)", text="Penjualan (Juta)")
-  fig2.update_traces(marker_color="#4389cc", texttemplate="%{text:.1f}"}, textposition="outside", cliponaxis= False)
+  fig2.update_traces(marker_color="#4389cc", texttemplate="%{text:.1f}", textposition="outside", cliponaxis= False)
   fig2.update_layout(height=350, xaxis_title=None, yaxis_title=None, margin=dict(l=10, r=15, t=30, b=15), yaxis_rangemode="tozero")
   st.plotly_chart(fig2, width="stretch")
 
